@@ -64,7 +64,7 @@
   .curr-wrap input, .curr-wrap .readonly-field{ padding-left:24px; }
   .pct-wrap .suffix{ position:absolute; right:10px; top:50%; transform:translateY(-50%); color:var(--silver); font-size:14px; pointer-events:none; }
   .pct-wrap input{ padding-right:26px; }
-  .login-card{ width:380px; background:var(--brk-dark3); border:1px solid var(--forest); border-radius:var(--radius); padding:40px 48px; text-align:center; }
+  .login-card{ width:380px; max-width:calc(100vw - 40px); background:var(--brk-dark3); border:1px solid var(--forest); border-radius:var(--radius); padding:40px 48px; text-align:center; box-sizing:border-box; }
   .login-card img.login-logo{ width:120px; margin-bottom:16px; }
   .login-card .login-title{ color:var(--neon); font-size:20px; letter-spacing:3px; font-weight:600; margin-bottom:4px; font-family:'JetBrains Mono', monospace; }
   .login-card .login-sub{ color:var(--silver); font-size:12px; letter-spacing:5px; margin-bottom:28px; font-family:'Barlow Condensed', sans-serif; }
@@ -79,11 +79,18 @@
   .btn-logout{ background:transparent; border:none; border-left:1px solid var(--silver); color:var(--silver); font-size:11px; font-weight:700; padding:2px 0 2px 10px; margin-left:2px; font-family:'Barlow Condensed', sans-serif; cursor:pointer; letter-spacing:1px; }
 
   @media (max-width:700px){
-    header{ padding:14px 16px; flex-direction:column; align-items:center; }
-    .header-side{ justify-content:center; }
-    .header-center{ order:-1; }
+    header{ padding:14px 16px; flex-direction:column; align-items:center; gap:10px; }
+    .header-side{ justify-content:center; flex-wrap:wrap; flex:none; width:100%; }
+    .header-right{ flex-direction:column; gap:10px; }
+    .header-center{ order:-1; flex:none; width:100%; }
+    header .brk-title{ font-size:18px; letter-spacing:0.5px; }
+    .brk-logo{ height:26px; }
+    .brk-roadrunner{ height:22px; }
     main{ padding:14px; }
-    nav{ justify-content:center; }
+    nav{ flex-wrap:wrap !important; justify-content:center; }
+    nav button{ font-size:12px; padding:7px 12px; }
+    .user-badge{ flex-wrap:wrap; justify-content:center; }
+    .login-card{ padding:32px 24px; }
   }
 </style>
 </head>
