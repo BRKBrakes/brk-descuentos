@@ -192,8 +192,12 @@
         <input id="cantidad" type="number" value="1" min="1" oninput="recalcular('cant')">
       </div>
       <div>
-        <label>Existencia</label>
+        <label>Stock Medellín <span style="color:var(--silver);font-weight:400">· 10001</span></label>
         <div class="readonly-field" id="existenciaDisplay" style="padding:10px; border:1px solid var(--dust); border-radius:6px;">-</div>
+      </div>
+      <div>
+        <label>Stock Bogotá <span style="color:var(--silver);font-weight:400">· 34201</span></label>
+        <div class="readonly-field" id="existenciaBogDisplay" style="padding:10px; border:1px solid var(--dust); border-radius:6px;">-</div>
       </div>
     </div>
     <div class="row">
@@ -240,7 +244,7 @@
 <section id="viewAdmin" class="hidden">
   <div class="card">
     <h2>Fuente de datos</h2>
-    <p class="small-note">Costo, LV1, LV2, MT1, Existencia, Familia, Marca y Notas ahora vienen 100% en vivo desde <strong>catalogo_precios_brk</strong>, sincronizado directo desde SIESA (compartido con BRK Smart Catalog). Ya no es necesario subir Excel manualmente en esta app.</p>
+    <p class="small-note">Costo, LV1, LV2, MT1, Stock Medellín y Bogotá, Familia, Marca y Notas ahora vienen 100% en vivo desde <strong>catalogo_precios_brk</strong>, sincronizado directo desde SIESA (compartido con BRK Smart Catalog). Ya no es necesario subir Excel manualmente en esta app.</p>
     <div id="adminMsg"></div>
   </div>
   <div class="card">
@@ -454,13 +458,16 @@ function toggleCosto(){
   costoVisible = !costoVisible;
   renderCosto();
 }
-function renderExistencia(){
-  const disp = document.getElementById('existenciaDisplay');
+function pintarStock(id, ex){
+  const disp = document.getElementById(id);
   if(!productoActual){ disp.textContent = '-'; disp.style.color = ''; return; }
-  const ex = productoActual.existencia;
   if(ex == null){ disp.textContent = 'Sin dato'; disp.style.color = 'var(--silver)'; }
   else if(ex <= 0){ disp.textContent = '0 — Sin stock'; disp.style.color = '#ff5c5c'; }
   else { disp.textContent = ex.toLocaleString('es-CO') + ' unid.'; disp.style.color = '#4ade80'; }
+}
+function renderExistencia(){
+  pintarStock('existenciaDisplay', productoActual ? productoActual.existencia : null);
+  pintarStock('existenciaBogDisplay', productoActual ? productoActual.existencia_bog : null);
 }
 
 function renderCosto(){
@@ -631,7 +638,8 @@ async function generarExcel(data){
     {header:'Marca', key:'marca', width:16},
     {header:'Familia', key:'familia', width:20},
     {header:'Costo', key:'costo', width:14},
-    {header:'Existencia', key:'existencia', width:12},
+    {header:'Stock Medellín', key:'existencia', width:15},
+    {header:'Stock Bogotá', key:'existencia_bog', width:14},
     {header:'LV2', key:'lv2', width:14},
     {header:'Margen LV2', key:'mlv2', width:14},
     {header:'LV1', key:'lv1', width:14},
@@ -649,11 +657,13 @@ async function generarExcel(data){
       familia: r.familia,
       costo: r.costo,
       existencia: r.existencia,
+      existencia_bog: r.existencia_bog,
       lv2: r.lv2, mlv2: mlv2!=null? Number((mlv2/100).toFixed(3)) : null,
       lv1: r.lv1, mlv1: mlv1!=null? Number((mlv1/100).toFixed(3)) : null,
       mt1: r.mt1, mmt1: mmt1!=null? Number((mmt1/100).toFixed(3)) : null,
     });
     row.getCell('existencia').alignment = {horizontal:'center'};
+    row.getCell('existencia_bog').alignment = {horizontal:'center'};
     row.getCell('costo').numFmt = '$#,##0';
     row.getCell('costo').alignment = {horizontal:'center'};
     ['lv2','lv1','mt1'].forEach(key=>{
