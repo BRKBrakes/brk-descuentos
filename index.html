@@ -259,7 +259,6 @@
 </main>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
 <script>
 const SUPABASE_URL = "https://ytgziytuldsqhymqjyig.supabase.co";
@@ -304,6 +303,7 @@ function cerrarSesion(){
 function mostrarApp(){
   document.getElementById('loginOverlay').classList.add('hidden');
   document.getElementById('appContent').classList.remove('hidden');
+  cargarFooterFecha();
 }
 
 if(getAccessToken()){ mostrarApp(); }
@@ -397,13 +397,11 @@ async function cargarEstadoActual(){
 
 async function cargarFooterFecha(){
   try{
-    const data = await rpc('listar_ultima_carga', {});
-    if(!data || data.length===0) return;
-    const masReciente = data.reduce((a,b)=> new Date(a.fecha) > new Date(b.fecha) ? a : b);
-    document.getElementById('footerFecha').textContent = new Date(masReciente.fecha).toLocaleString('es-CO');
+    const data = await rpc('estado_catalogo_precios', {});
+    if(!data || data.length===0 || !data[0].actualizado_en) return;
+    document.getElementById('footerFecha').textContent = new Date(data[0].actualizado_en).toLocaleString('es-CO');
   }catch(e){}
 }
-cargarFooterFecha();
 
 let productoActual = null;
 let costoVisible = false;
