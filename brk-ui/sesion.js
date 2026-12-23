@@ -18,6 +18,7 @@
       sessionStorage.removeItem(K);
     } catch (e) { return; }
     try { sessionStorage.setItem(A, '1'); } catch (e) {}
+    document.querySelectorAll('dialog.brk-dlg').forEach(function (d) { d.close(); });
     b.click(); // mismo cierre que el botón SALIR de cada app (algunas recargan la página)
     setTimeout(avisar, 400);
   }

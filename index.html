@@ -96,6 +96,7 @@
 </style>
 <link rel="stylesheet" href="brk-login/login.css">
 <link rel="stylesheet" href="brk-ui/shell.css">
+<link rel="stylesheet" href="/brk-ui/dialogo.css">
 </head>
 <body>
 
@@ -619,13 +620,13 @@ function actualizarComparativo(costo, descPct, cantidad){
 
 // ===== Exportar =====
 async function exportar(){
-  const clave = prompt('Ingresa la clave de exportación:');
+  const clave = await brk.prompt('Ingresa la clave de exportación:', { titulo: 'Exportar', ok: 'Exportar', tipo: 'password' });
   if(!clave) return;
   try{
     const data = await rpc('exportar_productos', {p_clave: clave}, {"Range-Unit":"items", "Range":"0-99999", "Prefer":"count=exact"});
     await generarExcel(data);
   }catch(e){
-    alert('Clave incorrecta o error al exportar.');
+    brk.alert('Clave incorrecta o error al exportar.');
   }
 }
 
@@ -697,6 +698,7 @@ if('serviceWorker' in navigator){
   CREADO &amp; DISEÑADO POR CARLOS GOMEZ &nbsp;··&nbsp; LIDER BRK COLOMBIA
   &nbsp;·&nbsp; Última actualización: <span id="footerFecha">-</span>
 </footer>
+<script src="/brk-ui/dialogo.js"></script>
 <script src="/brk-ui/sesion.js"></script>
 </body>
 </html>
