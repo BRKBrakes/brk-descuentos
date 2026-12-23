@@ -39,3 +39,8 @@
 .brk-hd.brk-hd nav{display:flex;flex-direction:row;flex-wrap:nowrap;gap:0}
 nav.brk-tabs.brk-tabs{display:flex;flex-wrap:wrap;padding-bottom:4px}
 @media (max-width:760px){nav.brk-tabs.brk-tabs{flex-wrap:nowrap !important}}
+
+/* Banda de pestañas fija y con aire */
+.brk-tabs.brk-tabs.brk-tabs{padding-bottom:10px}
+.brk-tabs.brk-tabs.brk-tabs{position:sticky;top:calc(68px + env(safe-area-inset-top));z-index:99}
+@media (max-width:760px){.brk-tabs.brk-tabs.brk-tabs{top:calc(54px + env(safe-area-inset-top))}}
