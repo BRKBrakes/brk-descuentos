@@ -1,10 +1,10 @@
 {
-  "name": "BRK · Calculadora de Margen",
-  "short_name": "BRK Descuentos",
+  "name": "BRK · Calculadora",
+  "short_name": "BRK Calculadora",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#363636",
-  "theme_color": "#414930",
+  "theme_color": "#363636",
   "orientation": "portrait-primary",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
