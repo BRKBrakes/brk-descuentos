@@ -1,0 +1,41 @@
+/* Encabezado y pestañas únicos BRK: mismo archivo en todas las apps. */
+@font-face{font-family:BRKGeist;src:url(../brk-login/GeistMono-Light.ttf);font-weight:300;font-display:swap}
+@font-face{font-family:BRKGeist;src:url(../brk-login/GeistMono-SemiBold.ttf);font-weight:600;font-display:swap}
+
+.brk-hd.brk-hd.brk-hd{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);grid-template-areas:"l t r";align-items:center;gap:16px;box-sizing:border-box;width:auto;height:auto;min-height:68px;margin:0;padding:10px 24px;padding-top:calc(10px + env(safe-area-inset-top));background:#363636;border:0;border-bottom:2px solid #F1FE34;border-radius:0;font-family:BRKGeist,monospace}
+.brk-hd.brk-hd.brk-hd .brk-l{grid-area:l;justify-self:start;display:flex;align-items:center;gap:12px;flex:none;width:auto;min-width:0;margin:0;padding:0;background:none;border:0}
+.brk-hd.brk-hd.brk-hd .brk-l>img,.brk-hd.brk-hd.brk-hd button.brk-l img{height:30px;width:auto;display:block}
+.brk-hd.brk-hd.brk-hd .brk-t{grid-area:t;order:0;flex:none;width:auto;min-width:0;margin:0;padding:0;text-align:center;white-space:nowrap;color:#F1FE34;font-family:BRKGeist,monospace !important;font-weight:600;font-size:clamp(17px,2.1vw,27px) !important;letter-spacing:4px !important;line-height:1.2;text-transform:uppercase}
+.brk-hd.brk-hd.brk-hd .brk-r{grid-area:r;justify-self:end;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:10px;flex:none;width:auto;margin:0;padding:0}
+.brk-hd.brk-hd.brk-hd .brk-r .brk-rr{display:block;height:26px;width:auto;margin:0 4px 0 0;opacity:1}
+.brk-hd.brk-hd.brk-hd .brk-btn-h{width:auto;min-height:34px;margin:0;padding:0 12px;background:transparent;border:1px solid #596B63;border-radius:6px;color:#f1f1ec;font-family:BRKGeist,monospace;font-weight:600;font-size:11px;letter-spacing:1px;text-transform:uppercase;box-shadow:none;cursor:pointer}
+.brk-hd.brk-hd.brk-hd .brk-btn-h:hover{border-color:#F1FE34;color:#F1FE34}
+.brk-hd.brk-hd.brk-hd .user-badge-name,.brk-hd.brk-hd.brk-hd .user-name-text,.brk-hd.brk-hd.brk-hd .user-badge-role,.brk-hd.brk-hd.brk-hd .user-role-text,.brk-hd.brk-hd.brk-hd .who,.brk-hd.brk-hd.brk-hd .anio{font-family:BRKGeist,monospace}
+
+.brk-tabs.brk-tabs.brk-tabs{box-sizing:border-box;gap:6px;background:#1c1f1b;border:0;margin-left:0;margin-right:0;padding:12px 16px 0;justify-content:center;align-items:center}
+.brk-tabs.brk-tabs.brk-tabs>.tab,.brk-tabs.brk-tabs.brk-tabs>.nav-btn,.brk-tabs.brk-tabs.brk-tabs>button{box-sizing:border-box;flex:0 0 auto;width:auto;min-height:36px;margin:0;padding:8px 10px;background:#242820;border:1px solid #596B63;border-radius:6px;color:#b9b9b0;font-family:BRKGeist,monospace;font-weight:600;font-size:12px;letter-spacing:.3px;line-height:1.2;text-transform:uppercase;white-space:nowrap;box-shadow:none;cursor:pointer}
+.brk-tabs.brk-tabs.brk-tabs>.tab:hover,.brk-tabs.brk-tabs.brk-tabs>.nav-btn:hover,.brk-tabs.brk-tabs.brk-tabs>button:hover{border-color:#F1FE34;color:#f1f1ec;opacity:1}
+.brk-tabs.brk-tabs.brk-tabs>.active{background:#414930;border-color:#F1FE34;color:#F1FE34}
+
+@media (max-width:1180px){
+ .brk-hd.brk-hd.brk-hd .brk-r .brk-rr{display:none}
+ .brk-tabs.brk-tabs.brk-tabs>.tab,.brk-tabs.brk-tabs.brk-tabs>.nav-btn,.brk-tabs.brk-tabs.brk-tabs>button{font-size:11px;padding:8px}
+}
+@media (max-width:760px){
+ .brk-hd.brk-hd.brk-hd{grid-template-columns:auto 1fr auto;min-height:54px;gap:8px;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top))}
+ .brk-hd.brk-hd.brk-hd.brk-multi{grid-template-columns:auto 1fr;grid-template-areas:"l t" "r r";row-gap:8px}
+ .brk-hd.brk-hd.brk-hd .brk-l>img,.brk-hd.brk-hd.brk-hd button.brk-l img{height:20px}
+ .brk-hd.brk-hd.brk-hd .brk-t{font-size:13px !important;letter-spacing:1px !important;overflow:hidden;text-overflow:ellipsis}
+ .brk-hd.brk-hd.brk-hd .brk-r{gap:6px}
+ .brk-hd.brk-hd.brk-hd .brk-btn-h{min-height:30px;padding:0 8px;font-size:9.5px}
+ .brk-hd.brk-hd.brk-hd .who,.brk-hd.brk-hd.brk-hd .user-badge-info,.brk-hd.brk-hd.brk-hd .user-info,.brk-hd.brk-hd.brk-hd .badge-sep,.brk-hd.brk-hd.brk-hd .status-dot,.brk-hd.brk-hd.brk-hd .user-badge-dot{display:none}
+ .brk-hd.brk-hd.brk-hd .user-badge{padding:0;border:0;background:none}
+ .brk-tabs.brk-tabs.brk-tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;padding:8px 8px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .brk-tabs.brk-tabs.brk-tabs::-webkit-scrollbar{display:none}
+ .brk-tabs.brk-tabs.brk-tabs>.tab,.brk-tabs.brk-tabs.brk-tabs>.nav-btn,.brk-tabs.brk-tabs.brk-tabs>button{min-height:34px;font-size:10px;padding:6px 10px}
+}
+
+.brk-hd.brk-hd .header-center{grid-area:t;flex:none;width:auto;order:0}
+.brk-hd.brk-hd nav{display:flex;flex-direction:row;flex-wrap:nowrap;gap:0}
+nav.brk-tabs.brk-tabs{display:flex;flex-wrap:wrap;padding-bottom:4px}
+@media (max-width:760px){nav.brk-tabs.brk-tabs{flex-wrap:nowrap !important}}
