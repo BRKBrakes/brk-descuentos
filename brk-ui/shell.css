@@ -44,3 +44,32 @@ nav.brk-tabs.brk-tabs{display:flex;flex-wrap:wrap;padding-bottom:4px}
 .brk-tabs.brk-tabs.brk-tabs{padding-bottom:10px}
 .brk-tabs.brk-tabs.brk-tabs{position:sticky;top:calc(68px + env(safe-area-inset-top));z-index:99}
 @media (max-width:760px){.brk-tabs.brk-tabs.brk-tabs{top:calc(54px + env(safe-area-inset-top))}}
+
+/* ===== Recuadro de usuario (opción B) ===== */
+.brk-hd .brk-r .brk-user{display:flex;align-items:center;gap:8px;margin:0;padding:3px 4px 3px 10px;background:#414930;border:1px solid #F1FE34;border-radius:8px;color:#F1FE34}
+.brk-hd .brk-r .brk-user .user-badge{display:flex;align-items:center;gap:8px;margin:0;padding:0;background:none;border:0;border-radius:0}
+.brk-hd .brk-r .brk-user .brk-dot,.brk-hd .brk-r .brk-user .user-badge-dot,.brk-hd .brk-r .brk-user .status-dot{width:7px;height:7px;border-radius:50%;background:#F1FE34;flex:none}
+.brk-hd .brk-r .brk-user .brk-id,.brk-hd .brk-r .brk-user .user-badge-info,.brk-hd .brk-r .brk-user .user-info{display:flex;flex-direction:column;line-height:1.2;text-align:left}
+.brk-hd .brk-r .brk-user :is(.brk-id b,.user-badge-name,.user-name,#user-name){font:600 12px BRKGeist,monospace;letter-spacing:0;color:#F1FE34;white-space:nowrap;text-transform:none}
+.brk-hd .brk-r .brk-user :is(.brk-id small,.user-badge-role,.user-role,#user-role){font:600 9px BRKGeist,monospace;letter-spacing:1px;color:#9A979F}
+.brk-hd .brk-r .brk-user .badge-sep{display:none}
+@media (max-width:760px){.brk-hd .brk-r .brk-user{padding:0;border:0;background:none}.brk-hd .brk-r .brk-user :is(.brk-id,.brk-dot,.user-badge-info,.user-badge-dot,.user-info,.status-dot){display:none}}
+
+/* ===== Sistema visual BRK: fondo Ash, Geist Mono, campos, tablas y pie ===== */
+body,body *{font-family:BRKGeist,monospace !important}
+#appContent :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]),select,textarea){background-color:#363636;border:1px solid #596B63;border-radius:6px;box-shadow:none}
+#appContent :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]),select,textarea):focus{border-color:#F1FE34;outline:none}
+#appContent th{background:#414930;color:#F1FE34;font-weight:600}
+#appContent footer{background:#363636;border-top:1px solid #596B63;color:#9A979F}
+#appContent :is(.card,.kpi){background:#363636;border:1px solid #596B63;border-radius:10px;box-shadow:none}
+#appContent :is(input[readonly],.readonly-field){background:#414930}
+#appContent button.primary{background:#F1FE34;border:1px solid #F1FE34;border-radius:6px;color:#363636;font-weight:600;text-transform:uppercase;box-shadow:none}
+#appContent button.secondary{background:transparent;border:1px solid #596B63;border-radius:6px;color:#fff;font-weight:600;text-transform:uppercase;box-shadow:none}
+#appContent button.secondary:hover{border-color:#F1FE34;color:#F1FE34}
+body{background:#363636}
+#appContent ~ footer,body > footer,.app-footer{background:#363636;border-top:1px solid #596B63}
+body footer{background:#363636 !important;border-top:1px solid #596B63 !important}
+.brk-tabs.brk-tabs.brk-tabs{background:#363636}
+.brk-tabs.brk-tabs.brk-tabs>:is(.tab,.nav-btn,button):not(.active){background:transparent}
+body footer,body .footer,body .app-footer{background:#363636 !important;border-top:1px solid #596B63 !important;color:#9A979F !important;display:block;box-sizing:border-box;width:100%;text-align:center !important;padding:16px 24px !important;font-size:11px !important;letter-spacing:.5px;opacity:1}
+body footer *,body .footer *,body .app-footer *{color:#9A979F !important;font-size:11px !important;opacity:1 !important;justify-content:center;text-align:center}
