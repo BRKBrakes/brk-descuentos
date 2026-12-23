@@ -1,0 +1,10 @@
+# Archivos internos: quedan en GitHub, no se publican en la web
+*.md
+*.sql
+*.docx
+*.txt
+!robots.txt
+backups
+docs
+sql
+supabase
