@@ -1,5 +1,5 @@
-const CACHE_NAME = 'brk-descuentos-v1';
-const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
+const CACHE_NAME = 'brk-descuentos-v2';
+const ASSETS = ['./', './index.html', './brk-login/login.css', './brk-login/logo.png', './brk-login/GeistMono-Light.ttf', './brk-login/GeistMono-SemiBold.ttf', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
