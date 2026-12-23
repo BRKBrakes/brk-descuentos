@@ -21,6 +21,13 @@ self.addEventListener('fetch', (event) => {
   // Network-first para que siempre traiga datos frescos de Supabase;
   // cache solo como respaldo para los archivos estáticos de la app.
   event.respondWith(
-    fetch(event.request).catch(() => caches.match(event.request))
+    fetch(event.request, { cache: 'no-cache' }).then((res) => {
+      // Guarda la última versión de los archivos propios (nunca datos de Supabase)
+      if (event.request.method === 'GET' && res.ok && res.type === 'basic') {
+        const copia = res.clone();
+        caches.open(CACHE_NAME).then((c) => c.put(event.request, copia));
+      }
+      return res;
+    }).catch(() => caches.match(event.request))
   );
 });
