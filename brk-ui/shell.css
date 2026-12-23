@@ -75,3 +75,8 @@ body footer,body .footer,body .app-footer{background:#363636 !important;border-t
 body footer :not(button,button *),body .footer :not(button,button *),body .app-footer :not(button,button *){color:#9A979F !important;font-size:11px !important;opacity:1 !important;justify-content:center;text-align:center}
 body button:not(.brk-card button,#login button,#login-screen button,#v-login button,#loginOverlay button,#ia-mic,.brk-hd button){border-radius:6px !important}
 body :is(#edEliminar,#btn-eliminar-cuenta,.btn-mini-danger,.btn-danger-link,button.link.danger){background:transparent !important;border:1px solid #ff6b6b !important;border-radius:6px !important;color:#ff6b6b !important;font-weight:600;text-transform:uppercase;padding:6px 10px;cursor:pointer}
+
+/* ===== Títulos en Industry Inc Base (solo hay este peso) ===== */
+@font-face{font-family:BRKIndustry;src:url(../brk-login/IndustryInc-Base.woff2) format('woff2');font-weight:100 900;font-display:swap}
+body :is(h1,h2,.brk-t,.brk-title,.kpi-section-title,.section-title,.panel-title,.state-title,.oem-lookup-title,.detail-medidas-title,.card-aplicaciones-title,.cot-col-title-wrap *:not([class*=subtitle]),.brk-int-title-wrap *:not([class*=subtitle])){font-family:BRKIndustry,BRKGeist,monospace !important;letter-spacing:.02em !important}
+body .brk-hd.brk-hd.brk-hd .brk-t{font-family:BRKIndustry,BRKGeist,monospace !important;letter-spacing:.02em !important}
