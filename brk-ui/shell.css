@@ -80,3 +80,12 @@ body :is(#edEliminar,#btn-eliminar-cuenta,.btn-mini-danger,.btn-danger-link,butt
 @font-face{font-family:BRKIndustry;src:url(../brk-login/IndustryInc-Base.woff2) format('woff2');font-weight:100 900;font-display:swap}
 body :is(h1,h2,.brk-t,.brk-title,.kpi-section-title,.section-title,.panel-title,.state-title,.oem-lookup-title,.detail-medidas-title,.card-aplicaciones-title,.cot-col-title-wrap *:not([class*=subtitle]),.brk-int-title-wrap *:not([class*=subtitle])){font-family:BRKIndustry,BRKGeist,monospace !important;letter-spacing:.02em !important}
 body .brk-hd.brk-hd.brk-hd .brk-t{font-family:BRKIndustry,BRKGeist,monospace !important;letter-spacing:.02em !important}
+
+/* ===== Alineación: títulos y texto de botones centrados ===== */
+body :is(h1,h2,.section-title,.kpi-section-title,.panel-title){text-align:center !important;justify-content:center;width:100%;margin-left:0;margin-right:0}
+body button:not(.ms-btn,.brk-tabs button){text-align:center;justify-content:center;align-items:center;vertical-align:middle}
+#appContent .row>div:not([style]){display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
+#appContent .row label{min-height:20px;line-height:20px;margin:0 0 6px}
+#appContent .row label .eye-btn{height:20px;line-height:20px;padding:0;margin:0;border:0}
+#appContent .row :is(input,select,.readonly-field,button.primary,button.secondary){box-sizing:border-box;height:44px;margin:0}
+#appContent .row .readonly-field{display:flex;align-items:center}
