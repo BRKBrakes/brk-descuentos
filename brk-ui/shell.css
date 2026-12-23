@@ -72,4 +72,6 @@ body footer{background:#363636 !important;border-top:1px solid #596B63 !importan
 .brk-tabs.brk-tabs.brk-tabs{background:#363636}
 .brk-tabs.brk-tabs.brk-tabs>:is(.tab,.nav-btn,button):not(.active){background:transparent}
 body footer,body .footer,body .app-footer{background:#363636 !important;border-top:1px solid #596B63 !important;color:#9A979F !important;display:block;box-sizing:border-box;width:100%;text-align:center !important;padding:16px 24px !important;font-size:11px !important;letter-spacing:.5px;opacity:1}
-body footer *,body .footer *,body .app-footer *{color:#9A979F !important;font-size:11px !important;opacity:1 !important;justify-content:center;text-align:center}
+body footer :not(button,button *),body .footer :not(button,button *),body .app-footer :not(button,button *){color:#9A979F !important;font-size:11px !important;opacity:1 !important;justify-content:center;text-align:center}
+body button:not(.brk-card button,#login button,#login-screen button,#v-login button,#loginOverlay button,#ia-mic,.brk-hd button){border-radius:6px !important}
+body :is(#edEliminar,#btn-eliminar-cuenta,.btn-mini-danger,.btn-danger-link,button.link.danger){background:transparent !important;border:1px solid #ff6b6b !important;border-radius:6px !important;color:#ff6b6b !important;font-weight:600;text-transform:uppercase;padding:6px 10px;cursor:pointer}
