@@ -225,7 +225,7 @@
       <div class="kpi"><div class="val" id="kpiUtilPct">-</div><div class="lbl">Margen %</div></div>
       <div class="kpi"><div class="val" id="kpiUtilUnit">-</div><div class="lbl">Utilidad $ / unidad</div></div>
       <div class="kpi"><div class="val" id="kpiUtilTotal">-</div><div class="lbl">Utilidad $ total</div></div>
-      <div class="kpi"><div class="val" id="kpiPrecioMin">-</div><div class="lbl">Precio mínimo (40%)</div></div>
+      <div class="kpi"><div class="val" id="kpiPrecioMin">-</div><div class="lbl">Precio mínimo</div></div>
     </div>
 
     <div id="semaforo" class="semaforo neutro">Ingresa un precio de venta</div>
@@ -300,6 +300,20 @@ async function iniciarSesion(){
 function cerrarSesion(){
   sessionStorage.removeItem('brk_access_token');
   location.reload();
+}
+
+// Reglas de margen: se leen de la base con la sesión activa, no van en el código
+let M = null;
+async function cargarMargenes(){
+  if(M) return;
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/brk_config_leer`, { method:'POST',
+    headers:{ apikey:SUPABASE_KEY, Authorization:`Bearer ${getAccessToken()}`, 'Content-Type':'application/json' },
+    body: JSON.stringify({ p_app:'calculadora' }) });
+  if(r.status===401){ cerrarSesion(); throw new Error('No autorizado'); }
+  const j = r.ok ? await r.json() : null;
+  if(!j || !j.ok || !j.data.margenes) throw new Error('No se pudieron cargar las reglas de margen');
+  M = j.data.margenes;
+  document.getElementById('kpiPrecioMin').nextElementSibling.textContent = `Precio mínimo (${M.minimo}%)`;
 }
 
 function mostrarApp(){
@@ -444,6 +458,7 @@ async function buscarProducto(){
   msg.innerHTML = '';
   if(!codigo){ msg.innerHTML = '<div class="msg error">Ingresa un código BRK.</div>'; return; }
   try{
+    await cargarMargenes();
     const data = await rpc('get_producto', {p_codigo: codigo});
     if(!data || data.length===0){
       msg.innerHTML = '<div class="msg error">Código no encontrado en la base.</div>';
@@ -505,7 +520,7 @@ function cambiarLista(){
   document.getElementById('descPct').value = '0.0';
   document.getElementById('descMonto').value = '0';
   if(precio>0 && costo>0){
-    const precioMin50 = costo/(1-0.50);
+    const precioMin50 = costo/(1-M.objetivo/100);
     const descMaxPara50 = Math.max(0, ((precio - precioMin50)/precio)*100);
     document.getElementById('descMaxAuth').value = formatPercent(descMaxPara50);
   } else {
@@ -589,20 +604,20 @@ function recalcular(origen){
   document.getElementById('kpiUtilUnit').textContent = formatMoney(utilUnit);
   document.getElementById('kpiUtilTotal').textContent = formatMoney(utilTotal);
 
-  const precioMin40 = costo>0 ? costo/(1-0.40) : 0;
+  const precioMin40 = costo>0 ? costo/(1-M.minimo/100) : 0;
   document.getElementById('kpiPrecioMin').textContent = precioMin40>0 ? formatMoney(precioMin40) : '-';
 
   const semaforo = document.getElementById('semaforo');
   semaforo.className = 'semaforo';
   if(precioVenta<=0){ semaforo.classList.add('neutro'); semaforo.textContent = 'Ingresa un precio de venta'; }
-  else if(utilPct < 40){ semaforo.classList.add('rojo'); semaforo.textContent = `⚠ UTILIDAD BAJA — ${utilPct.toFixed(1)}%`; }
-  else if(utilPct <= 50){ semaforo.classList.add('naranja'); semaforo.textContent = `UTILIDAD LÍMITE — ${utilPct.toFixed(1)}%`; }
+  else if(utilPct < M.minimo){ semaforo.classList.add('rojo'); semaforo.textContent = `⚠ UTILIDAD BAJA — ${utilPct.toFixed(1)}%`; }
+  else if(utilPct <= M.objetivo){ semaforo.classList.add('naranja'); semaforo.textContent = `UTILIDAD LÍMITE — ${utilPct.toFixed(1)}%`; }
   else { semaforo.classList.add('verde'); semaforo.textContent = `UTILIDAD SALUDABLE — ${utilPct.toFixed(1)}%`; }
 
   const descMaxNote = document.getElementById('descMaxNote');
   if(precioLista>0 && costo>0){
     const descMaxPctPermitido = ((precioLista - precioMin40)/precioLista)*100;
-    descMaxNote.textContent = `Descuento máximo posible sin bajar del 40% de utilidad: ${descMaxPctPermitido.toFixed(1)}% (precio mínimo: ${formatMoney(precioMin40)})`;
+    descMaxNote.textContent = `Descuento máximo posible sin bajar del ${M.minimo}% de utilidad: ${descMaxPctPermitido.toFixed(1)}% (precio mínimo: ${formatMoney(precioMin40)})`;
   } else { descMaxNote.textContent = ''; }
 
   const descMaxAuth = parsePercent(document.getElementById('descMaxAuth').value);
@@ -635,6 +650,7 @@ async function exportar(){
   const clave = await brk.prompt('Ingresa la clave de exportación:', { titulo: 'Exportar', ok: 'Exportar', tipo: 'password' });
   if(!clave) return;
   try{
+    await cargarMargenes();
     const data = await rpc('exportar_productos', {p_clave: clave}, {"Range-Unit":"items", "Range":"0-99999", "Prefer":"count=exact"});
     await generarExcel(data);
   }catch(e){
@@ -685,7 +701,7 @@ async function generarExcel(data){
     [['mlv2',mlv2],['mlv1',mlv1],['mmt1',mmt1]].forEach(([key,val])=>{
       row.getCell(key).numFmt = '0%';
       row.getCell(key).alignment = {horizontal:'center'};
-      if(val!=null && val<40){
+      if(val!=null && val<M.minimo){
         row.getCell(key).fill = {type:'pattern', pattern:'solid', fgColor:{argb:'FFFF6B6B'}};
       }
     });
