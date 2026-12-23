@@ -9,7 +9,7 @@
     m.textContent = 'Tu sesión venció (12 horas). Ingresa de nuevo.'; m.classList.remove('hidden');
   }
   function revisar() {
-    var b = document.querySelector('.brk-hd .brk-user button');
+    var b = document.querySelector('.brk-hd .brk-user button:not(.brk-mas)');
     if (!b || !b.getClientRects().length) return; // no hay sesión abierta en pantalla
     try {
       var t = Number(sessionStorage.getItem(K));
@@ -30,7 +30,7 @@
     if (!e.target.closest) return;
     if (e.target.closest('.brk-login button')) reiniciar();
     // SALIR manual: también reinicia (el cierre automático ya borró el conteo antes)
-    else if (e.isTrusted && e.target.closest('.brk-hd .brk-user button')) reiniciar();
+    else if (e.isTrusted && e.target.closest('.brk-hd .brk-user button:not(.brk-mas)')) reiniciar();
   }, true);
   window.addEventListener('load', function () { setTimeout(avisar, 300); setTimeout(revisar, 1500); });
   setInterval(revisar, 30000);

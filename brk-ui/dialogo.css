@@ -25,3 +25,11 @@ body .brk-cargando::before{content:"";display:block;box-sizing:border-box;width:
 
 /* Pie de página en celular: dos líneas */
 @media (max-width:600px){body .brk-pie-sep{display:block !important;height:0;overflow:hidden;visibility:hidden}}
+
+/* Cambiar contraseña */
+body .brk-hd .brk-user.brk-con-menu{cursor:pointer}
+body .brk-hd .brk-r .brk-user button.brk-mas{order:5;flex:none;min-width:30px;width:auto;height:30px;margin:0;padding:0 6px;background:transparent !important;border:0 !important;color:#F1FE34 !important;font-size:14px !important;cursor:pointer}
+body .brk-menu{position:fixed;z-index:2147483000;background:#2b2b2b;border:1px solid #596B63;border-radius:8px;padding:4px;min-width:200px}
+body .brk-menu button.brk-menu-op{display:block;width:100%;margin:0;padding:12px;background:transparent !important;border:0 !important;border-radius:6px !important;color:#fff !important;font-size:12px !important;font-weight:600;text-align:center;cursor:pointer}
+body .brk-menu button.brk-menu-op:hover,body .brk-menu button.brk-menu-op:focus-visible{background:#414930 !important;color:#F1FE34 !important}
+body dialog.brk-dlg .brk-dlg-err{margin:10px 0 0;min-height:1em;font-size:12px;color:#ff6b6b}
