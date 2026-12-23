@@ -253,7 +253,7 @@
     <h2>Estado actual</h2>
     <table>
       <thead><tr><th>Fuente</th><th>Última actualización</th><th>Registros</th></tr></thead>
-      <tbody id="tablaEstadoActual"><tr><td colspan="3" class="small-note">Sin datos aún.</td></tr></tbody>
+      <tbody id="tablaEstadoActual"><tr><td colspan="3" class="small-note">No hay datos todavía.</td></tr></tbody>
     </table>
   </div>
 </section>
@@ -391,7 +391,7 @@ async function cargarEstadoActual(){
       const registros = d.registros!=null ? d.registros.toLocaleString('es-CO') : '-';
       filas.push(`<tr><td>${FUENTE_LABEL[t]} (Familia/Notas/Marca)</td><td>${fecha}</td><td>${registros}</td></tr>`);
     });
-    tbody.innerHTML = filas.length>0 ? filas.join('') : '<tr><td colspan="3" class="small-note">Sin datos aún.</td></tr>';
+    tbody.innerHTML = filas.length>0 ? filas.join('') : '<tr><td colspan="3" class="small-note">No hay datos todavía.</td></tr>';
   }catch(e){
     tbody.innerHTML = '<tr><td colspan="3" class="msg error">Error cargando estado.</td></tr>';
   }
@@ -695,7 +695,7 @@ if('serviceWorker' in navigator){
 }
 </script>
 <footer style="text-align:center; padding:16px; color:var(--silver); font-size:11px; background:var(--brk-dark3); border-top:1px solid var(--dust);">
-  CREADO &amp; DISEÑADO POR CARLOS GOMEZ &nbsp;··&nbsp; LIDER BRK COLOMBIA
+  CREADO &amp; DISEÑADO POR CARLOS GOMEZ <span class="brk-pie-sep">&nbsp;··&nbsp;</span> LIDER BRK COLOMBIA
   &nbsp;·&nbsp; Última actualización: <span id="footerFecha">-</span>
 </footer>
 <script src="/brk-ui/dialogo.js"></script>

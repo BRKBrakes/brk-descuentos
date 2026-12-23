@@ -39,3 +39,29 @@
   window.brk.alert = function (m, o) { return abrir('alert', m, o); };
   window.brk.prompt = function (m, o) { return abrir('prompt', m, o); };
 })();
+
+/* Indicador de carga: todo bloque que diga "Cargando …" muestra el mismo giro Neón */
+(function () {
+  var RE = /^\s*Cargando[^\n]{0,60}(…|\.\.\.)\s*$/;
+  function revisar(n) {
+    if (!n || n.nodeType !== 1 || /^(BUTTON|OPTION|SELECT|INPUT|TEXTAREA|SCRIPT|STYLE)$/.test(n.tagName)) return;
+    var es = !n.children.length && RE.test(n.textContent) && !n.closest('.brk-login,button,.toast,.notification') &&
+      getComputedStyle(n).display !== 'inline' && !n.parentElement.querySelector('[class*="spin"],[class*="loader"]');
+    n.classList.toggle('brk-cargando', es);
+  }
+  function arbol(n) {
+    if (n.nodeType === 3) return revisar(n.parentElement);
+    if (n.nodeType !== 1) return;
+    revisar(n); Array.prototype.forEach.call(n.getElementsByTagName('*'), function (h) { if (!h.children.length && (h.textContent.indexOf('Cargando') > -1 || h.classList.contains('brk-cargando'))) revisar(h); });
+  }
+  function iniciar() {
+    arbol(document.body);
+    new MutationObserver(function (ms) {
+      ms.forEach(function (m) {
+        if (m.type === 'characterData') return revisar(m.target.parentElement);
+        revisar(m.target); Array.prototype.forEach.call(m.addedNodes, arbol);
+      });
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  if (document.body) iniciar(); else document.addEventListener('DOMContentLoaded', iniciar);
+})();
